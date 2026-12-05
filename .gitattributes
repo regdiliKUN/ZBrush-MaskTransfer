@@ -1,0 +1,3 @@
+# 保留 bat 的 CRLF 和 ps1 的 BOM
+* -text
+*.zsc binary
