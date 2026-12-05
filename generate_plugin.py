@@ -7,8 +7,12 @@
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 DIST = "0.1"
+# 一次成功投射在目标撤消历史里占的步数，以及失败回滚要跨过的步数（ESTEPS1：投射后没有遮罩或全遮住；ESTEPS2：核对没通过）（实测，见 tests/）
+USTEPS = "18"
+ESTEPS1 = "7"
+ESTEPS2 = "18"
 
 TEXT = {
     "zh": {
@@ -31,6 +35,8 @@ TEXT = {
         "m_full": "投射后整个目标都被遮住：源上开放的区域没有投到目标。请检查位置或 Dist。目标已恢复原样。",
         "m_check": "生成的遮罩没有通过核对，目标已恢复原样。请把模型和操作步骤反馈给作者。",
         "m_nomesh": "当前选中的不是 PolyMesh 3D 模型。请先把模型放到画布并进入 Edit。",
+        "m_histcut": "ZBrush 为了省内存删掉了一部分撤消历史，不能自动恢复，以免退到错误的状态。需要的话请用 Ctrl+Z 一步步退回。",
+        "m_lost": "生成的遮罩没有通过核对，目标的颜色和网格没有变，但旧遮罩没能自动恢复（ZBrush 删掉了部分撤消历史）。请用 Ctrl+Z 退回。",
         "m_laymask": "目标自己的图层里存有遮罩，投射结果会被它盖掉，所以没有改动。可以复制一份目标，在副本上 Bake All 合并图层后再投射。",
         "m_rec": "源或目标正在录制图层（REC）。请先关掉图层录制，再投射。没有改动任何模型。",
         "m_many": "SubTool 超过 512 个，暂不支持。",
@@ -61,6 +67,8 @@ TEXT = {
         "m_full": "The whole target got masked: the open area of the source did not reach it. Check position and Dist. The target is back as it was.",
         "m_check": "The new mask did not pass the check. The target is back as it was. Please report the model and steps.",
         "m_nomesh": "The selected SubTool is not a PolyMesh 3D in Edit mode.",
+        "m_histcut": "ZBrush dropped part of the undo history to save memory, so nothing was restored. Use Ctrl+Z step by step instead.",
+        "m_lost": "The new mask failed the check. Colours and mesh are unchanged, but the old mask could not be restored (part of the undo history was dropped). Use Ctrl+Z.",
         "m_laymask": "A layer of the target contains a mask that would override the result, so nothing was changed. Duplicate the target, press Bake All on the copy and transfer to that.",
         "m_rec": "A layer of the source or target is in record mode (REC). Turn recording off first. Nothing was changed.",
         "m_many": "More than 512 SubTools are not supported.",
@@ -99,7 +107,7 @@ def build(lang, ver, test=False):
     t = re.sub(r"^ *//@dbg (\w+)\n", dbg, t, flags=re.M)
     if test:
         t = '[VarDef,QDBG,0][VarDef,QF,""][VarDef,QC,""][VarDef,QA,0]' + chr(10) + t
-    t = t.replace("__DIST__", DIST).replace("__VERSION__", VERSION).replace("__LANG__", lang)
+    t = t.replace("__DIST__", DIST).replace("__USTEPS__", USTEPS).replace("__ESTEPS1__", ESTEPS1).replace("__ESTEPS2__", ESTEPS2).replace("__VERSION__", VERSION).replace("__LANG__", lang)
     # "ZPlugin:__pal__:__x__" -> path variable, "__x__" -> text variable
     t = t.replace('"ZPlugin:__pal__"', "#MXP_PAL")
     paths = sorted(set(re.findall(r'"ZPlugin:__pal__:__(\w+?)__"', t)))

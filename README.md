@@ -46,7 +46,8 @@
 - 结果是硬边遮罩，源上的渐变会变成清楚的边界。
 - 源上没有对应表面的地方保持开放，比如 DynaMesh 自动补的封口。
 - 源或目标有隐藏的面时，投射后会全部显示。
-- 没有测过 ZBrush 2027，也没有测过几百万面以上的模型。
+- 没有测过 ZBrush 2027。
+- 实测 8GB 内存下，目标 1135 万点、源 512 万面约 2 分钟完成。再大主要受内存限制；内存不够时 ZBrush 会提示删除撤消历史，点「确定」继续，这次就不能用「恢复投射前遮罩」。
 
 ## 原理
 
@@ -91,7 +92,7 @@ python generate_plugin.py
 
 **Use:** select the model that has the mask and click **Set Source**. Select the model that should get it and click **Transfer Mask**. Raise **Dist** if the models are further apart. **Restore Old Mask** goes back to before the transfer, as long as nothing else was done since.
 
-**Limits:** the result is a hard-edged mask. Areas with no matching surface on the source stay unmasked. Hidden polygons are shown again after a transfer. ZBrush 2027 and meshes of several million polygons have not been tested.
+**Limits:** the result is a hard-edged mask. Areas with no matching surface on the source stay unmasked. Hidden polygons are shown again after a transfer. ZBrush 2027 is untested. With 8 GB RAM, an 11.3-million-point target takes about 2 minutes; when memory runs low ZBrush asks to drop undo history (click OK), and Restore Old Mask is then unavailable for that transfer.
 
 ## License
 
