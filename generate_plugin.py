@@ -7,7 +7,7 @@
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 DIST = "0.1"
 # 一次成功投射在目标撤消历史里占的步数，以及失败回滚要跨过的步数（ESTEPS1：投射后没有遮罩或全遮住；ESTEPS2：核对没通过）（实测，见 tests/）
 USTEPS = "18"
