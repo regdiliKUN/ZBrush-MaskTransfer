@@ -1,10 +1,10 @@
 ﻿# 遮罩投射（MaskTransfer）安装 / 卸载脚本，由 install.bat、uninstall.bat 调用。
-# 用法: install.ps1 [zh|en] [-uninstall] [ZBrush 安装目录 ...]
+# 用法: install.ps1 [zh|en|ja] [-uninstall] [ZBrush 安装目录 ...]
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $lang = 'zh'; $extra = @(); $remove = $false
 foreach ($a in $args) {
-  if ($a -eq 'zh' -or $a -eq 'en') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
+  if ($a -eq 'zh' -or $a -eq 'en' -or $a -eq 'ja') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
 }
 Write-Host '== ZBrush 遮罩投射 / Mask Transfer ==' -ForegroundColor Cyan
 
@@ -82,6 +82,6 @@ if ($done -eq 0 -and $failed -eq 0) {
 }
 if ($done) {
   Write-Host ''
-  if ($lang -eq 'zh') { Write-Host '打开 ZBrush，在「Z插件 -> 遮罩投射」里使用。' } else { Write-Host 'Start ZBrush and open ZPlugin > Mask Transfer.' }
+  if ($lang -eq 'zh') { Write-Host '打开 ZBrush，在「Z插件 -> 遮罩投射」里使用。' } elseif ($lang -eq 'ja') { Write-Host 'ZBrush を起動し「Zプラグイン > マスク転写」から使ってください。' } else { Write-Host 'Start ZBrush and open ZPlugin > Mask Transfer.' }
 }
 exit $failed

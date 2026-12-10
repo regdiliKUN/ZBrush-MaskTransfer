@@ -6,6 +6,7 @@ Transfers a mask painted on one SubTool to another SubTool by surface position. 
 Useful after retopology or DynaMesh when you don't want to repaint the mask, and also for projecting colour onto just one area.
 
 - Tested on **ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**, both Chinese and English builds
+- v1.0.3 adds a Japanese build: only the UI text differs, the code is the same as the Chinese and English builds
 - The target's existing PolyPaint, mesh, polygroups and subdivision levels stay unchanged
 - No duplicated SubTools, no confirm dialogs, no leftover temporary files, no UVs needed
 - No Python needed, no manual plugin loading
@@ -19,7 +20,7 @@ Left: source model, only the lips unmasked. Middle: transferred to a head rebuil
 ## Installation
 
 1. Download the zip from [Releases](../../releases) and extract all of it.
-2. Close ZBrush, double-click `install.bat` and press **1 = Chinese** or **2 = English**.
+2. Close ZBrush, double-click `install.bat` and press **1 = Chinese**, **2 = English** or **3 = Japanese**.
    If ZBrush is not found, drag the ZBrush installation folder onto `install.bat`. If it says it cannot write, right-click and choose "Run as administrator".
 3. Open ZBrush and use it from **ZPlugin → Mask Transfer**. It compiles automatically on first start.
 
@@ -74,7 +75,7 @@ The same automated test suite ran on every version and language, exporting OBJ b
 python generate_plugin.py
 ```
 
-The source file is `zscript/MaskTransfer_body.txt`, UI text lives in `generate_plugin.py`, and output goes to `build/{zh,en}/{2022,2025}/`. The 2022 build is for 2022 and 2024; the 2025 build is for 2025 and 2026.
+The source file is `zscript/MaskTransfer_body.txt`, UI text lives in `generate_plugin.py`, and output goes to `build/{zh,en,ja}/{2022,2025}/`. The 2022 build is for 2022 and 2024; the 2025 build is for 2025 and 2026.
 Add `--test` to also generate a test build with self-check buttons; test meshes and checking scripts are in `tests/`.
 
 ## License

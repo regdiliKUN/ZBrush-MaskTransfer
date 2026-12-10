@@ -6,6 +6,7 @@
 适合重拓扑、DynaMesh 之后不想重画遮罩的时候用，也适合只给某一块做局部颜色投射。
 
 - 实测通过：**ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**，中文版和英文版都测过
+- v1.0.3 新增日文版（日本語）：只换界面文字，功能代码与中英文版相同
 - 目标原有的 PolyPaint、网格、多边形组、细分级别都不变
 - 不复制 SubTool，不弹确认框，不留临时文件，也不需要 UV
 - 不需要 Python，不用手动载入插件
@@ -22,7 +23,7 @@
 ## 安装
 
 1. 在 [Releases](../../releases) 里下载 zip，完整解压。
-2. 关闭 ZBrush，双击 `install.bat`，按 **1 = 中文** 或 **2 = English**。
+2. 关闭 ZBrush，双击 `install.bat`，按 **1 = 中文**、**2 = English** 或 **3 = 日本語**。
    没找到 ZBrush 时，把 ZBrush 的安装文件夹拖到 `install.bat` 上。提示写不进去时，右键选「以管理员身份运行」。
 3. 打开 ZBrush，在 **Z插件 → 遮罩投射** 里使用。第一次启动会自动编译。
 
@@ -77,7 +78,7 @@
 python generate_plugin.py
 ```
 
-源文件是 `zscript/MaskTransfer_body.txt`，界面文字在 `generate_plugin.py` 里，结果写到 `build/{zh,en}/{2022,2025}/`。2022 版给 2022 和 2024 用，2025 版给 2025 和 2026 用。
+源文件是 `zscript/MaskTransfer_body.txt`，界面文字在 `generate_plugin.py` 里，结果写到 `build/{zh,en,ja}/{2022,2025}/`。2022 版给 2022 和 2024 用，2025 版给 2025 和 2026 用。
 加 `--test` 会另外生成带自检按钮的测试版，测试网格和核对脚本在 `tests/`。
 
 ---
@@ -86,7 +87,7 @@ python generate_plugin.py
 
 **MaskTransfer** copies the mask of one SubTool to another by surface position. The two meshes can have completely different topology and polygon counts, as long as they line up. Handy after retopology or DynaMesh, and for painting only one area with Project All.
 
-- Tested on ZBrush 2022.0.5, 2024.0.4, 2025.0.1 and 2026.1, English and Chinese builds
+- Tested on ZBrush 2022.0.5, 2024.0.4, 2025.0.1 and 2026.1, English and Chinese builds (Japanese build added in v1.0.3)
 - The target keeps its polypaint, points, polygroups and subdivision levels exactly
 - No duplicated SubTools, no confirm dialogs, no UVs, no Python
 
