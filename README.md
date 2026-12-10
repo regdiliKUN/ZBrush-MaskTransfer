@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # 遮罩投射 MaskTransfer · ZBrush 插件
 
 把一个 SubTool 上画好的遮罩，按表面位置转到另一个 SubTool 上。两个模型的拓扑和面数可以完全不同，只要位置贴合。
